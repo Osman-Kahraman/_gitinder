@@ -165,6 +165,19 @@ Run the app on the simulator or your device.
 
 *Once everything is configured, you can log in with GitHub and start discovering repositories with swipe gestures.*
 
+### Firebase push notifications
+
+The app requests notification permission on first launch and registers with Firebase Cloud Messaging (FCM). Notifications are displayed while the app is in the foreground as well as when it is in the background. Tapping a notification opens the app; custom deep links and user-specific messaging are not configured.
+
+To send notifications:
+
+1. Download `GoogleService-Info.plist` for the iOS app from Firebase Console and place it in `_gitinder/`. Make sure its bundle ID matches the app target and the file is included in the target.
+2. Enable Push Notifications for the app's identifier in the Apple Developer portal, and upload an APNs authentication key in Firebase Console under Project settings > Cloud Messaging.
+3. Use a signing certificate and provisioning profile with the Push Notifications entitlement. The checked-in `aps-environment` is `development`; use an appropriate development profile for testing and change it to `production` with a matching distribution profile for release.
+4. Run the signed app on a physical device, allow notifications, then use Firebase Console > Messaging to compose a notification targeting the iOS app.
+
+Firebase and APNs registration failures are logged in Xcode's console. Notification permission can be changed later in iOS Settings. This setup handles visible notifications, not silent background updates.
+
 ## If You Like It
 
 <p align="center">

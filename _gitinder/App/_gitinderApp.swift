@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct GitSwipeApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var auth = AuthController()
     private let credentialsStore = CredentialsStore()
